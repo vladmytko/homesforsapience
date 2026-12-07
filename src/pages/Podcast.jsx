@@ -192,23 +192,23 @@ export default function Podcast() {
                           href={episode[key]}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className={`flex cursor-pointer items-center gap-1 text-[10px] font-semibold ${key === "spotify" ? "text-[#00a32b]" : "text-[#31110f]"}`}
+                          className={`flex cursor-pointer items-center gap-1 text-[12px] font-semibold ${key === "spotify" ? "text-[#00a32b]" : "text-[#31110f]"}`}
                         >
-                          <img src={icon} alt="" className="size-7 shrink-0" />
+                          <img src={icon} alt="" className="size-9 shrink-0" />
                           {label}
                         </a>
                       ) : (
                         <button
                           key={key}
                           type="button"
-                          className={`flex cursor-pointer items-center gap-1 text-[10px] font-semibold [&>span]:grid [&>span]:size-5 [&>span]:place-items-center [&>span]:rounded-full [&>span]:text-lg [&>span]:text-white ${key === "spotify" ? "text-[#00a32b]" : "text-[#31110f]ß"}`}
+                          className={`flex cursor-pointer items-center gap-1 text-[12px] font-semibold [&>span]:grid [&>span]:size-5 [&>span]:place-items-center [&>span]:rounded-full [&>span]:text-lg [&>span]:text-white ${key === "spotify" ? "text-[#00a32b]" : "text-[#31110f]ß"}`}
                           onClick={() =>
                             setNotice(
                               label,
                             )
                           }
                         >
-                          <img src={icon} alt="" className="size-7 shrink-0›" />
+                          <img src={icon} alt="" className="size-10 shrink-0›" />
                           {label}
                         </button>
                       ),
