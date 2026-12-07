@@ -159,7 +159,7 @@ export default function Podcast() {
             <h2 id="episodes-title">{content.episodesTitle}</h2>
           </div>
           <div
-            className="grid scroll-mt-24 grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-3.5 lg:grid-cols-5"
+            className="grid w-full scroll-mt-24 grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-3 sm:gap-3.5" 
             id="episode-list"
           >
             {episodes.map((episode) => (
@@ -268,7 +268,7 @@ export default function Podcast() {
             <h2 id="guests-title">{content.guestsTitle}</h2>
           </div>
           <div
-            className="grid scroll-mt-24 grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-3.5 lg:grid-cols-5"
+            className="grid w-full scroll-mt-24 grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-3 sm:gap-3.5"
             id="guest-list"
           >
             {guests.map((guest) => (
