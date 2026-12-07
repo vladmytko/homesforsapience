@@ -136,7 +136,7 @@ export default function Podcast() {
                 className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#39120f] bg-[#39120f] px-5 py-3 text-sm font-semibold text-[#fffaf4] transition-colors hover:bg-[#59251e] sm:px-6 sm:text-base"
                 href="#episodes"
               >
-                <span aria-hidden="true">▶</span>{content.latestEpisode}</a>
+                {content.latestEpisode}</a>
               <a
                 className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#39120f] bg-transparent px-5 py-3 text-sm font-semibold text-[#31110f] transition-colors hover:bg-[#59251e] sm:px-6 sm:text-base hover:text-white"
                 href="#about-podcast"
@@ -364,10 +364,10 @@ export default function Podcast() {
             <p>{content.contactIntro}</p>
             <address>
               <a href="mailto:podcast@homesforsapiens.com">
-                <span aria-hidden="true">✉</span>podcast@homesforsapiens.com
+                podcast@homesforsapiens.com
               </a>
               <a href="tel:+442071234567">
-                <span aria-hidden="true">☎</span>+44 20 7123 4567
+                +44 20 7123 4567
               </a>
                               
             </address>
