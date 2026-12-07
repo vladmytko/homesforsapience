@@ -18,9 +18,9 @@ const Header = ({
     >
 
         <div className='container text-center mx-auto py-4 px-6 md:px-20 lg:px-32 text-white'>
-            <h2 className='text-4xl sm:text-6xl leading-[1.2] md:leading-[1.4] inline-block font-medium pt-20 text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]'>
+            <h1 className='text-4xl sm:text-6xl font-[Georgia] leading-[1.2] md:leading-[1.4] inline-block font-medium pt-20 text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]'>
                 {title}
-            </h2>
+            </h1>
 
             {subtitle && (
                 <h3 className='text-2xl md:text-4xl font inline-block mt-5 max-w-4xl text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]'>
@@ -32,10 +32,9 @@ const Header = ({
                 {showConsultationButton && (
                     <Link
                         to="/consultation"
-                        className='group relative overflow-hidden w-52.5 px-8 py-3 rounded bg-(--color-button-primary) text-white font-medium transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:text-gray-900'
+                        className="inline-flex min-h-12 min-w-50 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#39120f] bg-[#39120f] px-5 py-3 text-sm font-semibold text-[#fffaf4] transition-colors hover:bg-[#59251e] sm:px-6 sm:text-base"
                     >
                         <>
-                            <span className='absolute inset-0 bg-(--color-brand-secondary) scale-x-0 group-hover:scale-x-100 transition-transform duration-300'></span>
                             <span className='relative z-10'>{content.button1}</span>
                         </>
                     </Link>
@@ -44,10 +43,9 @@ const Header = ({
                 {showAboutButton && (
                     <Link
                         to="/about"
-                        className='group relative overflow-hidden w-52.5 px-8 py-3 rounded bg-(--color-brand-secondary) text-gray-900 font-medium transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/20 hover:text-white'
+                        className="inline-flex min-h-12 min-w-50 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#39120f] bg-[#f6f4eb] px-5 py-3 text-sm font-semibold text-[#31110f] transition-colors hover:bg-[#59251e] sm:px-6 sm:text-base hover:text-white"
                     >
                         <>
-                            <span className='absolute inset-0 bg-(--color-button-primary) scale-x-0 group-hover:scale-x-100 transition-transform duration-300'></span>
                             <span className='relative z-10'>{content.button2}</span>
                         </>
                     </Link>

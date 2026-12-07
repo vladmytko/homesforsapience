@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import { useLanguage } from "../../context/LanguageContext";
+import SectionHeading from "./SectionHeading";
 
 
 const ContactForm = () => {
@@ -54,14 +55,14 @@ const ContactForm = () => {
       id="Contact"
       className="w-full bg-(--color-bg-gray) overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto py-12 px-6 lg:px-8">
-        <h2 className="text-(--color-text-dark) text-2xl sm:text-4xl lg:text-5xl  mb-5">
+      <div className="max-w-6xl mx-auto py-12 px-6 lg:px-8">
+        <SectionHeading>
           {content.title}
-        </h2>
+        </SectionHeading>
 
         <div className="flex flex-col lg:flex-row gap-10 mx-auto max-w-xl lg:max-w-none lg:w-full ">
           {/* LEFT TEXT */}
-          <div className="flex flex-col text-left text-black mt-5 lg:mt-28">
+          <div className="flex flex-col text-left text-black mt-5 lg:mt-10">
             <div className="text-base sm:text-xl mb-2 text-gray-700 leading-relaxed">
               <p className="mb-2">
                  {content.paragraph}
@@ -192,7 +193,7 @@ const ContactForm = () => {
                 <button
                   type="submit"
                   disabled={status === "sending"}
-                  className={`w-full bg-(--color-button-primary) text-(--color-text-white) px-8 py-4 rounded-full hover:bg-(--color-button-primary-hover) transition-colors duration-300
+                  className={`w-full bg-(--color-button-primary) text-(--color-text-white) px-8 py-4 rounded-xl hover:bg-(--color-button-primary-hover) transition-colors duration-300
                   ${
                     status === "sending" || cooldown
                       ? "bg-gray-400 cursor-not-allowed"

@@ -86,7 +86,7 @@ const Blog = () => {
                         className="w-6 h-6 mt-0.5"
                       />
                       <span>
-                        {content.webinar2.point1}{content.webinar2.point3}
+                        {content.webinar2.point3}
                       </span>
                     </li>
                     <li className="flex items-start gap-2">

@@ -8,6 +8,8 @@ import ContactForm from "../components/ReusableComponents/ContactForm";
 import ServiceCards from "../components/ReusableComponents/ServiceCards";
 import SupportServiceCards from "../components/ReusableComponents/SupportServiceCards";
 import { useLanguage } from "../context/LanguageContext";
+import SectionHeading from "../components/ReusableComponents/SectionHeading";
+import SectionSubheading from "../components/ReusableComponents/SectionSubheading";
 motion;
 
 const Support = () => {
@@ -40,10 +42,10 @@ const Support = () => {
       <Navbar />
 
       <div className="bg-(--color-bg-gray) w-full">
-        <div className="lg:max-w-7xl mx-auto py-12 sm:py-20 px-6 lg:px-8">
-          <h2 className="text-(--color-text-dark) text-2xl sm:text-4xl lg:text-5xl sm:mb-10">
+        <div className="lg:max-w-7xl mx-auto py-12 sm:py-10 px-6 lg:px-8">
+          <SectionHeading className="mb-10">
             {content.title}
-          </h2>
+          </SectionHeading>
           <div className="justify-center">
             <div className="flex flex-col lg:flex-row lg:gap-10">
               {/** Left Side - Image */}
@@ -75,9 +77,9 @@ const Support = () => {
 
       <div className="w-full bg-(--color-bg-warm)">
         <div className="lg:max-w-7xl mx-auto py-12 sm:py-20 px-6 lg:px-8">
-          <h2 className="text-(--color-text-dark) text-2xl sm:text-3xl lg:text-4xl mb-5">
+          <SectionHeading className="mb-10">
             {content.points.title}
-          </h2>
+          </SectionHeading>
 
           <motion.ul
             key={language}
@@ -103,6 +105,7 @@ const Support = () => {
                     <span className="text-xl sm:text-3xl text-gray-800">
                       {point.title}
                     </span>
+                    <SectionSubheading></SectionSubheading>
                     <span className="transition-colors duration-300 group-hover:text-(--color-text-dark) text-base sm:text-xl text-gray-500">
                       {point.text}
                     </span>

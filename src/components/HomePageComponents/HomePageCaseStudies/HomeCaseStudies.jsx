@@ -3,6 +3,7 @@ import { CaseStudiesItems } from "./CaseStudiesItems";
 import Button from "../../ReusableComponents/Button";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../../../context/LanguageContext";
+import SectionHeading from "../../ReusableComponents/SectionHeading";
 
 const HomeCaseStudies = () => {
   const { t } = useLanguage();
@@ -13,9 +14,9 @@ const HomeCaseStudies = () => {
       className="w-full bg-(--color-bg-warm2) overflow-hidden"
     >
       <div className="max-w-7xl mx-auto py-12 sm:py-10 px-6">
-        <h2 className="text-(--color-text-dark) text-2xl sm:text-4xl lg:text-5xl  mb-10 ">
-          Projects
-        </h2>
+        <SectionHeading className="mb-5">
+          {content.sectionTitle}
+        </SectionHeading>
 
         <div className="container mx-auto">
           <div className="grid gap-5 sm:gap-8 md:grid-cols-1 xl:grid-cols-3">

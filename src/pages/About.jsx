@@ -4,6 +4,7 @@ import Footer from "../components/ReusableComponents/Footer";
 import Navbar from "../components/ReusableComponents/Navbar";
 import Button from "../components/ReusableComponents/Button";
 import { useLanguage } from "../context/LanguageContext";
+import SectionHeading from "../components/ReusableComponents/SectionHeading";
 
 
 const About = () => {
@@ -17,9 +18,9 @@ const About = () => {
 
       <div className="bg-(--color-bg-gray) w-full">
         <div className="lg:max-w-7xl mx-auto py-10 px-6 lg:px-8">
-          <h2 className="text-(--color-text-dark) text-2xl sm:text-4xl lg:text-5xl mb-4 sm:mb-10">
+          <SectionHeading className="mb-10">
             {content.title}
-          </h2>
+          </SectionHeading>
           <div className="justify-center">
             <div className="flex flex-col lg:flex-row lg:gap-10">
               {/** Right Side - Image */}
@@ -81,7 +82,7 @@ const About = () => {
                       href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ3VUVI7gY4gj6XKTDQAZpTHjVGAurynnmuIEAPN_xwhdFP4cXyAfPxVPOPpEVVe45cvCKDrRPfP"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="bg-(--color-button-primary) text-(--color-text-white) px-8 py-4 rounded-full hover:bg-(--color-button-primary-hover) transition-colors duration-300"
+                      className="bg-(--color-button-primary) text-(--color-text-white) px-8 py-4 rounded-xl hover:bg-(--color-button-primary-hover) transition-colors duration-300"
                     >
                       {content.button}
                     </a>

@@ -6,6 +6,7 @@ import Footer from "../components/ReusableComponents/Footer";
 import ContactForm from "../components/ReusableComponents/ContactForm";
 import CoachingServiceCard from "../components/ReusableComponents/CoachingServiceCard"
 import { useLanguage } from "../context/LanguageContext";
+import SectionHeading from "../components/ReusableComponents/SectionHeading";
 
 const Mentorship = () => {
   const { t } = useLanguage();
@@ -18,9 +19,9 @@ const Mentorship = () => {
 
       <div className="bg-(--color-bg-gray) w-full">
         <div className="lg:max-w-7xl mx-auto py-12 sm:py-20 px-6 lg:px-8">
-          <h2 className="text-(--color-text-dark) text-2xl sm:text-4xl lg:text-5xl mb-10">
+          <SectionHeading className="mb-10">
             {content.title}
-          </h2>
+          </SectionHeading>
           <div className="justify-center">
             <div className="flex flex-col lg:flex-row lg:gap-10">
               {/** Left Side - Image */}
@@ -58,9 +59,9 @@ const Mentorship = () => {
 
       <div className="w-full bg-(--color-bg-warm)">
         <div className="lg:max-w-7xl mx-auto py-12 sm:py-20 px-6 lg:px-8">
-          <h2 className="text-(--color-text-dark) text-2xl sm:text-3xl lg:text-4xl mb-10">
+          <SectionHeading className="mb-10">
             {content.title2}
-          </h2>
+          </SectionHeading>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 text-left text-base sm:text-xl text-gray-900">
             <p className="leading-relaxed">

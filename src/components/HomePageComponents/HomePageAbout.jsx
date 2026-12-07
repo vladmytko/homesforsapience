@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { assets_manager } from "../../assets/assets_manager";
 import Button from "../ReusableComponents/Button";
 import { useLanguage } from "../../context/LanguageContext";
+import SectionHeading from "../ReusableComponents/SectionHeading";
+import SectionSubheading from "../ReusableComponents/SectionSubheading";
 
 
 
@@ -96,14 +98,14 @@ const HomePageAbout = () => {
       {/** px = horizontal (left + right) */}
       {/** py = vertical (top + bottom) */}
       <div className="max-w-7xl sm:mx-auto py-12 sm:py-10 px-6 lg:px-8">
-        <h2 className="text-(--color-text-dark) text-2xl sm:text-4xl lg:text-5xl mb-10">
+        <SectionHeading className="mb-5">
           {content.title}
-        </h2>
+        </SectionHeading>
 
-        <div className="flex flex-col md:flex-row lg:gap-10">
+        <div className="flex flex-col md:flex-row">
           {/** Left Side - Image */}
           <div className="w-full md:w-1/2 lg:w-2/5 order-2 lg:order-1 sm:mx-5 flex justify-center md:justify-start">
-            <div className="relative w-full max-w-80 md:max-w-90 lg:max-w-112.5 rounded overflow-hidden">
+            <div className="relative w-full max-w-80 md:max-w-90 lg:max-w-110 rounded overflow-hidden">
               <img
                 src={assets_manager.home_founder}
                 alt="Founder"
@@ -115,11 +117,11 @@ const HomePageAbout = () => {
           {/* RIGHT SIDE - Text */}
 
           <div className="w-full lg:w-1/2 order-1 md:order-2 flex flex-col sm:mx-5">
-            <h2 className="text-(--color-text-dark) text-2xl sm:text-3xl lg:text-4xl mb-10">
+            <SectionSubheading>
               {content.name}
-            </h2>
+            </SectionSubheading>
 
-            <div className="space-y-4 text-gray-800 flex flex-col flex-1 gap-4 text-base sm:text-xl">
+            <div className="space-y-2 text-gray-800 flex flex-col flex-1 gap-4 text-base sm:text-xl">
               <p className="leading-relaxed">
                 {content.paragraphOne}
               </p>
@@ -132,7 +134,7 @@ const HomePageAbout = () => {
                  {content.paragraphThree}
               </p>
 
-              <div className="mt-auto mb-10 text-base">
+              <div className="text-base my-5">
                 <Button title={content.button} link={"/about"} />
               </div>
             </div>
@@ -153,7 +155,7 @@ const HomePageAbout = () => {
               }`}
               style={{ transitionDelay: `${index * 140}ms` }}
             >
-              <span className="text-3xl sm:text-5xl font-normal text-(--color-brand-primary)">
+              <span className="text-3xl sm:text-4xl font-bold font-[Georgia] text-(--color-brand-primary)">
                 <AnimatedNumber
                   value={stat.value}
                   suffix={stat.suffix}
@@ -161,7 +163,7 @@ const HomePageAbout = () => {
                   delay={index * 180}
                 />
               </span>
-              <span className="text-2xl text-gray-500 mt-2">
+              <span className="text-2xl font-bold font-[Georgia] text-(--color-brand-primary) mt-2">
                 {stat.label}
               </span> 
             </div>

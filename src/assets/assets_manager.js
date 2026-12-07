@@ -16,6 +16,12 @@ import support_image from './support.jpg'
 import google_logo from './google_logo.webp'
 import presentation_image from './presentation.jpeg'
 import tick_small from './tick_logo.png'
+import spotify from './spotify.svg'
+import apple_music from './apple_music.svg'
+import linkedin from './linkedin.svg'
+import instagram from './instagram.svg'
+import youtube_logo from './youtube_original.svg'
+import youtube_brand_primary from './youtube_brand_primary_color.svg'
 
 // Case Studies Grid Images
 import drybridgeImage from '../assets/case_studies_images/home_page_case_stydies_images/drybridge.jpeg'
@@ -67,6 +73,16 @@ import turnberry_livingroom_after_3 from "./case_studies_images/turnberry_images
 import turnberry_garden_before from "./case_studies_images/turnberry_images/turnberry_garden_before.jpeg"
 import webinar_image from "./webinar.jpeg"
 
+// Podcast
+import podcast_banner from "./podcast_banner.png"
+import eposode1_guest_image from "./episode1_guest.png"
+import eposode2_guest_image from "./episode2_guest.png"
+import episode_comming_soon from "./episodeComingSoon.png"
+import episode1_image from "./episode1_image.png"
+import facebook_link from "./facebook_link.svg"
+
+
+
 
 
 export const assets_manager = {
@@ -89,6 +105,10 @@ export const assets_manager = {
   presentation_image,
   tick_small,
   webinar_image,
+  spotify,
+  apple_music,
+  linkedin,
+  instagram,
 
   // Case Studies Grid Images
   drybridgeImage,
@@ -138,5 +158,18 @@ export const assets_manager = {
   turnberry_livingroom_before,
   turnberry_garden_before,
   turnberry_kitchen_after_2,
+
+
+  // Podcast pages images
+  podcast_banner,
+  eposode1_guest_image,
+  eposode2_guest_image,
+  episode_comming_soon,
+  episode1_image,
+  youtube_logo,
+  youtube_brand_primary,
+  facebook_link,
+
+  
 
 };

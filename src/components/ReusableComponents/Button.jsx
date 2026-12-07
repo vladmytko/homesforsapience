@@ -7,7 +7,8 @@ const Button = ({
   link
 }) => {
   return (
-    <Link to={link} className='bg-(--color-button-primary) text-(--color-text-white) px-8 py-4 rounded-full hover:bg-(--color-button-primary-hover) transition-colors duration-300'>
+    <Link to={link} className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#39120f] bg-[#39120f] px-5 py-3 text-sm font-semibold text-[#fffaf4] transition-colors hover:bg-[#59251e] sm:px-6 sm:text-base"
+>
       {title}
     </Link>
   )

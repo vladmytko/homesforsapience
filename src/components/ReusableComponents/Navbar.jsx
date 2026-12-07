@@ -16,6 +16,7 @@ export const Navbar = () => {
     { label: content.support, path: '/support' },
     { label: content.coaching, path: '/coaching' },
     { label: content.about, path: '/about' },
+    { label: content.podcast, path: '/podcast' },
     { label: content.projects, path: '/case-studies' },
     { label: content.testimonials, path: '/testimonials' },
     { label: content.blog, path: '/blog' },
@@ -55,7 +56,7 @@ export const Navbar = () => {
   const baseLinkStyle = {
     textDecoration: 'none',
     color: '#F7F4EB',
-    fontSize: '18px',
+    fontSize: '15px',
     fontWeight: 500,
     transition: 'all 0.25s ease',
     display: 'inline-block',
@@ -73,11 +74,12 @@ export const Navbar = () => {
       >
         <div
           style={{
-            maxWidth: '1300px',
+            maxWidth: '1320px',
             margin: '0 auto',
             padding: '10px 24px',
             display: 'flex',
             alignItems: 'center',
+            gap: '24px',
             justifyContent: isMobileView ? 'flex-end' : 'space-between',
           }}
         >
@@ -101,7 +103,7 @@ export const Navbar = () => {
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '28px',
+                gap: '18px',
               }}
             >
               {navLinks.map((link) => (
@@ -111,7 +113,10 @@ export const Navbar = () => {
                   style={({ isActive }) => ({
                     ...baseLinkStyle,
                     opacity: (isActive && !link.neverActive) ? 1 : 0.75,
-                    fontWeight: (isActive && !link.neverActive) ? 700 : 500,
+                    fontWeight: (isActive && !link.neverActive) ? 600 : 500,
+                    textDecoration: (isActive && !link.neverActive) ? 'underline' : 'none',
+                    textUnderlineOffset: '8px',
+                    textDecorationThickness: '1px',
                   })}
                   onMouseEnter={(e) => {
                     e.target.style.color = '#ffffff'
@@ -143,27 +148,6 @@ export const Navbar = () => {
               >
                 {language === 'en' ? 'RU' : 'EN'}
               </button>
-              {/* <button
-                onClick={() => {
-                  const select = document.querySelector('.goog-te-combo')
-                  if (select) {
-                    select.value = 'ru'
-                    select.dispatchEvent(new Event('change'))
-                  }
-                }}
-                style={{
-                  marginLeft: '12px',
-                  padding: '8px 12px',
-                  borderRadius: '999px',
-                  border: '1px solid rgba(247, 244, 235, 0.35)',
-                  background: 'transparent',
-                  color: '#F7F4EB',
-                  cursor: 'pointer',
-                  fontWeight: 600,
-                }}
-              >
-                RU 
-              </button> */}
             </nav>
           ) : (
             <button
@@ -266,10 +250,12 @@ export const Navbar = () => {
                     to={link.path}
                     onClick={closeMobileMenu}
                     style={({ isActive }) => ({
-                      textDecoration: 'none',
+                      textDecoration: (isActive && !link.neverActive) ? 'underline' : 'none',
+                      textUnderlineOffset: '8px',
+                      textDecorationThickness: '1px',
                       color: '#111111',
                       fontSize: '22px',
-                      fontWeight: (isActive && !link.neverActive) ? 700 : 500,
+                      fontWeight: (isActive && !link.neverActive) ? 600 : 500,
                       transition: 'all 0.25s ease',
                       display: 'inline-block',
                     })}
@@ -300,27 +286,6 @@ export const Navbar = () => {
                 >
                   {language === 'en' ? 'Русский' : 'English'}
                 </button>
-                {/* <button
-                  onClick={() => {
-                    const select = document.querySelector('.goog-te-combo')
-                    if (select) {
-                      select.value = 'ru'
-                      select.dispatchEvent(new Event('change'))
-                    }
-                  }}
-                  style={{
-                    marginTop: '20px',
-                    padding: '12px',
-                    borderRadius: '999px',
-                    border: '1px solid #31110F',
-                    background: 'transparent',
-                    color: '#31110F',
-                    cursor: 'pointer',
-                    fontWeight: 600,
-                  }}
-                >
-                  Русский (Auto)
-                </button> */}
               </nav>
             </div>
 

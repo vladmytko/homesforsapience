@@ -2,13 +2,14 @@ import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import Navbar from "../components/ReusableComponents/Navbar";
 import { assets_manager } from "../assets/assets_manager";
-import Button from "../components/ReusableComponents/Button";
 import TestimonialsSection from "../components/HomePageComponents/HomeTestimonials/TestimonialSection";
 import Footer from "../components/ReusableComponents/Footer";
 import ContactForm from "../components/ReusableComponents/ContactForm";
 import ServiceCards from "../components/ReusableComponents/ServiceCards";
 import { useLocation } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
+import SectionHeading from "../components/ReusableComponents/SectionHeading";
+import SectionSubheading from "../components/ReusableComponents/SectionSubheading"
 motion
 
 const Consultancy = () => {
@@ -56,14 +57,14 @@ const Consultancy = () => {
 
       <div className="bg-(--color-bg-gray) w-full">
         <div className="lg:max-w-7xl mx-auto py-12 sm:py-10 px-6 lg:px-8">
-          <h2 className="text-(--color-text-dark) text-2xl sm:text-4xl lg:text-5xl mb-4 sm:mb-10">
+          <SectionHeading className="mb-10">
             {content.title}
-          </h2>
+          </SectionHeading>
           <div className="justify-center">
             <div className="flex flex-col lg:flex-row lg:gap-10">
               {/** Left Side - Image */}
               <div className="mx-auto order-2 lg:order-1">
-                <div className="relative w-auto h-110 sm:h-150 rounded mt-3 sm:mt-0">
+                <div className="relative w-auto h-100 sm:h-150 rounded mt-3 sm:mt-0">
                   <img
                     src={assets_manager.consultation_image}
                     alt="Founder"
@@ -74,7 +75,7 @@ const Consultancy = () => {
 
               {/* RIGHT SIDE - Text */}
 
-              <div className="lg:w-1/2 order-1 lg:order-2 flex flex-col text-base sm:text-xl">
+              <div className="lg:w-1/2 order-1 lg:order-2 flex flex-col text-base sm:text-xl py-3">
                 <div className="space-y-1 sm:space-y-4 text-gray-800 flex flex-col flex-1 gap-4">
                   {content.paragraphs.map((paragraph) => (
                     <p key={paragraph} className="leading-relaxed">
@@ -90,9 +91,9 @@ const Consultancy = () => {
 
       <div className="w-full bg-(--color-bg-warm)">
         <div className="lg:max-w-7xl mx-auto py-12 px-6 lg:px-8">
-          <h2 className="text-(--color-text-dark) text-2xl sm:text-3xl lg:text-4xl mb-5">
+          <SectionHeading className="mb-10">
             {content.points.title}
-          </h2>
+          </SectionHeading>
 
           <motion.ul
             key={language}

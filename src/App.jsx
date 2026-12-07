@@ -19,6 +19,7 @@ import Blog from "./pages/Blog";
 import Support from "./pages/Support";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsAndConditions from "./pages/Terms&Conditions";
+import Podcast from "./pages/Podcast";
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -55,6 +56,7 @@ const App = () => {
         <Route path="/blog" element={<Blog />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms-conditions" element={<TermsAndConditions />} />
+        <Route path="/podcast" element={<Podcast />} />
         <Route path="*" element={<Navigate to="/" replace/>} />
       </Routes>
     </>

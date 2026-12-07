@@ -5,6 +5,7 @@ import Button from "../../ReusableComponents/Button";
 import { useEffect, useState } from "react";
 import { assets_manager } from "../../../assets/assets_manager";
 import { useLanguage } from "../../../context/LanguageContext";
+import SectionHeading from "../../ReusableComponents/SectionHeading";
 
 const Slider = SlickSlider?.default || SlickSlider;
 
@@ -91,10 +92,10 @@ const TestimonialSection = () => {
       className="w-full bg-(--color-bg-warm2) overflow-hidden"
     >
       <div className="max-w-7xl mx-auto py-12 sm:py-10 px-4 sm:px-6 lg:px-12">
-        <h2 className="text-(--color-text-dark) text-2xl sm:text-3xl lg:text-5xl mb-2" >
+        <SectionHeading>
           {content.title}
-        </h2>
-        <p className="text-gray-600 text-sm sm:text-base mb-8">
+        </SectionHeading>
+        <p className="text-gray-600 text-sm sm:text-xl mb-8">
           {content.subtitle}
         </p>
 

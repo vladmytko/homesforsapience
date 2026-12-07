@@ -1,8 +1,10 @@
 import React, { useState } from 'react'
+import SectionHeading from '../ReusableComponents/SectionHeading'
+import SectionSubheading from '../ReusableComponents/SectionSubheading'
 
 const renderTextBlock = (title, lines = []) => (
   <div>
-    {title ? <h2 className="m-0 text-2xl sm:text-3xl lg:text-4xl font-medium leading-tight text-[#1f1f1f]">{title}</h2> : null}
+    {title ? <SectionSubheading>{title}</SectionSubheading> : null}
     <div className="mt-3">
       {lines.map((line, index) => (
         <p key={`${title || 'text'}-${index}`} className="my-5 leading-7 text-[#1f1f1f] text-lg pl-2">
@@ -121,7 +123,7 @@ const CaseStudiesTemplate = ({
 
         {beforeAfterGroups.length > 0 ? (
           <div className="grid gap-5.5"> 
-            <h2 className="m-0 text-2xl sm:text-3xl lg:text-4xl font-medium leading-tight text-[#1f1f1f] mt-10">{beforeAfterTitle}</h2>
+            <SectionSubheading className='mt-10'>{beforeAfterTitle}</SectionSubheading>
             {beforeAfterGroups.map((group, index) => (
               <BeforeAfterGroup key={`before-after-${index}`} group={group} onImageClick={setSelectedImage} />
             ))}
