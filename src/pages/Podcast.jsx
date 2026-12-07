@@ -159,7 +159,7 @@ export default function Podcast() {
             <h2 id="episodes-title">{content.episodesTitle}</h2>
           </div>
           <div
-            className="grid w-full scroll-mt-24 grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-3 sm:gap-3.5" 
+            className="grid w-full scroll-mt-24 grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-x-3 gap-y-8 sm:gap-5" 
             id="episode-list"
           >
             {episodes.map((episode) => (
@@ -167,7 +167,7 @@ export default function Podcast() {
                 className="overflow-hidden rounded-2xl border border-[#e6d9cf] bg-linear-to-br from-[#fcf9f4] to-[#f5eee6] shadow-sm"
                 key={episode.number}
               >
-                <div className="relative h-46 [&>img]:h-full [&>img]:w-full [&>img]:object-cover [&>button]:absolute [&>button]:right-2.5 [&>button]:bottom-2.5 [&>button]:grid [&>button]:size-8 [&>button]:cursor-pointer [&>button]:place-items-center [&>button]:rounded-full [&>button]:bg-[#fffaf4]">
+                <div className="relative h-64 sm:h-46 [&>img]:h-full [&>img]:w-full [&>img]:object-cover [&>button]:absolute [&>button]:right-2.5 [&>button]:bottom-2.5 [&>button]:grid [&>button]:size-8 [&>button]:cursor-pointer [&>button]:place-items-center [&>button]:rounded-full [&>button]:bg-[#fffaf4]">
                   <img src={episode.image} alt="" loading="lazy" />
                   {Number(episode.number) >= 2 && Number(episode.number) <= 5 && (
                     <span className="absolute top-2 right-2 rounded-full bg-[#31110f] px-3 py-1 text-[10px] font-semibold tracking-wide text-white">
@@ -277,7 +277,7 @@ export default function Podcast() {
                 key={guest.number}
               >
                 <div
-                  className="h-50 bg-linear-to-br from-[#d4ccc4] to-[#e9e0d5]"
+                  className="h-64 sm:h-46 bg-linear-to-br from-[#d4ccc4] to-[#e9e0d5]"
                 >
                   <img
                     src={guest.image}
