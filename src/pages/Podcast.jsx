@@ -1,9 +1,11 @@
+// ===================== Imports =====================
 import { useState } from "react";
 import { useLanguage } from "../context/LanguageContext";
 import Navbar from "../components/ReusableComponents/Navbar";
 import Footer from "../components/ReusableComponents/Footer"
 import { assets_manager as assets } from "../assets/assets_manager";
 
+// ===================== Episode data and platform links =====================
 // Replace null destinations with the published episode URLs when available.
 const episodes = [
   {
@@ -37,6 +39,7 @@ const episodes = [
 
 
 
+// ===================== Guest data =====================
 const guests = [
   {
     nameKey: "guestName1",
@@ -68,6 +71,7 @@ const guests = [
   number: String(index + 1).padStart(2, "0"),
 }));
 
+// ===================== Reusable social media links =====================
 function SocialLinks() {
   const { t } = useLanguage();
   const content = t.podcastPage;
@@ -101,12 +105,16 @@ function SocialLinks() {
   );
 }
 
+// ===================== Podcast page =====================
 export default function Podcast() {
+  // ===================== Translations and notification state =====================
   const { t } = useLanguage();
   const content = t.podcastPage;
   const [notice, setNotice] = useState("");
   const [formNotice, setFormNotice] = useState(false);
 
+  // ===================== Guest application email handler =====================
+  // Opens the visitor’s email app with the completed application details.
   // NEED TO CHANGE FUNCTION BELOW
   function apply(event) {
     event.preventDefault();
@@ -118,8 +126,10 @@ export default function Podcast() {
 
   return (
     <div className="min-h-screen bg-[#faf6f0] text-[#31110f]">
+      {/* ===================== Navigation section ===================== */}
       <Navbar />
       <main className="mx-auto max-w-7xl px-5 py-6 leading-snug sm:px-6 lg:px-9 lg:py-8 [&_h2]:mb-3 [&_h2]:font-[Georgia] [&_h2]:text-3xl [&_h2]:font-bold [&_h2]:leading-tight [&_h2]:tracking-tight lg:[&_h2]:text-[42px] [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_button:focus-visible]:outline-2 [&_button:focus-visible]:outline-offset-4">
+        {/* ===================== Podcast introduction section ===================== */}
         <section
           className="grid items-center gap-6 pb-8 sm:grid-cols-2 lg:gap-11"
           aria-labelledby="podcast-title"
@@ -144,12 +154,13 @@ export default function Podcast() {
             </div>
           </div>
           <img
-            className="rounded-2xl object-cover min-h-40 sm:h-72 lg:h-90 w-fit"
+            className="rounded-2xl object-cover min-h-20 sm:h-72 lg:h-90 w-full"
             src={assets.podcast_banner}
             alt={content.bannerAlt}
           />
         </section>
 
+        {/* ===================== Latest episodes section ===================== */}
         <section
           className="scroll-mt-24 border-t border-[#ddcec4] pt-6 pb-8"
           id="episodes"
@@ -159,12 +170,12 @@ export default function Podcast() {
             <h2 id="episodes-title">{content.episodesTitle}</h2>
           </div>
           <div
-            className="grid w-full scroll-mt-24 grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-x-3 gap-y-8 sm:gap-5" 
+            className="grid w-full scroll-mt-24 grid-cols-[repeat(auto-fit,minmax(min(100%,200px),280px))] justify-center gap-x-6 gap-y-8 px-4 sm:gap-x-8 sm:px-6 lg:grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] lg:gap-5 lg:px-0" 
             id="episode-list"
           >
             {episodes.map((episode) => (
               <article
-                className="overflow-hidden rounded-2xl border border-[#e6d9cf] bg-linear-to-br from-[#fcf9f4] to-[#f5eee6] shadow-sm"
+                className="overflow-hidden rounded-2xl border border-[#e6d9cf] bg-linear-to-br from-[#fcf9f4] to-[#f5eee6] shadow-sm "
                 key={episode.number}
               >
                 <div className="relative h-64 sm:h-46 [&>img]:h-full [&>img]:w-full [&>img]:object-cover [&>button]:absolute [&>button]:right-2.5 [&>button]:bottom-2.5 [&>button]:grid [&>button]:size-8 [&>button]:cursor-pointer [&>button]:place-items-center [&>button]:rounded-full [&>button]:bg-[#fffaf4]">
@@ -223,7 +234,9 @@ export default function Podcast() {
           </p>
         </section>
 
+        {/* ===================== Host and podcast information section ===================== */}
         <section className="scroll-mt-24 border-t border-[#ddcec4] pt-6 pb-8 grid gap-9 lg:grid-cols-[1.50fr_1fr] lg:min-h-140">
+          {/* ===================== Meet the host ===================== */}
           <div>
             <h2>{content.hostTitle}</h2>
             <div className="grid gap-5 sm:grid-cols-[220px_1fr] lg:grid-cols-[50%_1fr] lg:gap-7 [&>img]:w-fit [&>img]:h-fit [&>img]:min-h-90 [&>img]:max-h-110 [&>img]:rounded-2xl [&>img]:object-cover [&>div>h3]:mt-1 [&>div>h3]:mb-2 [&>div>h3]:font-[Georgia] [&>div>h3]:text-3xl [&>div>h3]:font-bold [&>div>h3]:tracking-tight [&>div>p]:mb-6 [&>div>p]: text-lg">
@@ -241,6 +254,7 @@ export default function Podcast() {
               </div>
             </div>
           </div>
+          {/* ===================== About the podcast ===================== */}
           <div
             className="scroll-mt-24 border-t border-[#ddcec4] pt-6 lg:mt-16 lg:border-t-0 lg:border-l lg:border-[#bca095] lg:pt-0 lg:pl-11 [&>p]:mb-6 [&>ul]:grid [&>ul]:gap-3 [&_li]:flex [&_li]:items-center [&_li]:gap-2 [&_li]:text-lg [&_li>span]:rounded-md [&_li>span]:text-xl [&_li>span]:text-black [&>h3]:mt-1 [&>h3]:mb-2 [&>h3]:font-[Georgia] [&>h3]:text-3xl [&>h3]:font-bold [&>h3]:tracking-tight"
             id="about-podcast"
@@ -259,6 +273,7 @@ export default function Podcast() {
           </div>
         </section>
 
+        {/* ===================== Podcast guests section ===================== */}
         <section
           className="scroll-mt-24 border-t border-[#ddcec4] pt-6 pb-8"
           id="guests"
@@ -268,7 +283,7 @@ export default function Podcast() {
             <h2 id="guests-title">{content.guestsTitle}</h2>
           </div>
           <div
-            className="grid w-full scroll-mt-24 grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-3 sm:gap-3.5"
+            className="grid w-full scroll-mt-24 grid-cols-[repeat(auto-fit,minmax(min(100%,200px),280px))] justify-center gap-x-6 gap-y-8 px-4 sm:gap-x-8 sm:px-6 lg:grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] lg:gap-5 lg:px-0" 
             id="guest-list"
           >
             {guests.map((guest) => (
@@ -300,7 +315,9 @@ export default function Podcast() {
           </div>
         </section>
 
+        {/* ===================== Guest applications and contact section ===================== */}
         <section className="scroll-mt-24 border-t border-[#ddcec4] pt-6 pb-8 grid gap-7 lg:grid-cols-[1.4fr_1fr] lg:gap-14 [&>div>p]:mb-5 [&>div>p]:text-lg">
+          {/* ===================== Become a guest application form ===================== */}
           <div>
             <h2>{content.guestTitle}</h2>
             <p>{content.guestIntro}</p>
@@ -359,6 +376,7 @@ export default function Podcast() {
               </p>
             </form>
           </div>
+          {/* ===================== Contact details and social links ===================== */}
           <div className="border-t border-[#ddcec4] pt-6 lg:border-t-0 lg:border-l lg:border-[#bca095] lg:pt-0 lg:pl-14 [&>p]:text-lg [&_address]:my-6 [&_address]:grid [&_address]:gap-4 [&_address]:not-italic [&_address>a]:flex [&_address>a]:items-center [&_address>a]:gap-3 [&_address>a]:text-lg [&_address>a]:wrap-anywhere [&_address_span]:min-w-6 [&_address_span]:text-2xl">
             <h2>{content.contactTitle}</h2>
             <p>{content.contactIntro}</p>
@@ -375,6 +393,7 @@ export default function Podcast() {
           </div>
         </section>
       </main>
+      {/* ===================== Footer section ===================== */}
       <Footer />
     </div>
   );
