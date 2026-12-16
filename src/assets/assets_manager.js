@@ -80,7 +80,11 @@ import eposode2_guest_image from "./episode2_guest.png"
 import episode_comming_soon from "./episodeComingSoon.png"
 import episode1_image from "./episode1_image.png"
 import facebook_link from "./facebook_link.svg"
-
+import episode3_guest_image from "./guest_episode_3.png"
+import spotify_brand_full from "./spotify-brands-solid-full.svg"
+import instagram_brand_full from "./instagram-brands-solid-full.svg"
+import spotify_brand_secondary from "./spotify-brands-secondary-full.svg"
+import youtube_brand_secondary from "./youtube-brands-secondary-full.svg"
 
 
 
@@ -169,6 +173,11 @@ export const assets_manager = {
   youtube_logo,
   youtube_brand_primary,
   facebook_link,
+  episode3_guest_image,
+  spotify_brand_full,
+  instagram_brand_full,
+  spotify_brand_secondary,
+  youtube_brand_secondary
 
   
 

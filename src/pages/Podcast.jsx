@@ -2,12 +2,12 @@
 import { useState } from "react";
 import { useLanguage } from "../context/LanguageContext";
 import Navbar from "../components/ReusableComponents/Navbar";
-import Footer from "../components/ReusableComponents/Footer"
+import Footer from "../components/ReusableComponents/Footer";
 import { assets_manager as assets } from "../assets/assets_manager";
 
 // ===================== Episode data and platform links =====================
 // Replace null destinations with the published episode URLs when available.
-const episodes = [
+/*const episodes = [
   {
     titleIndex: 0,
     image: assets.episode_comming_soon,
@@ -35,44 +35,90 @@ const episodes = [
   number: String(index + 1).padStart(2, "0"),
   spotify: episode.spotify ?? null,
   youtube: episode.youtube ?? null,
-}));
-
-
+}));*/
 
 // ===================== Guest data =====================
 const guests = [
   {
+    titleIndex: 0,
     nameKey: "guestName1",
     roleKey: "propertyInvestor",
-    image: assets.eposode1_guest_image
+    image: assets.eposode1_guest_image,
+    spotify: "https://open.spotify.com/episode/4gMAViR8gYRuySEEfi8OpA",
+    youtube:
+      "https://www.youtube.com/watch?si=iVUHNCs4b16OD2iahttps%3A%2F%2Fopen.spotify.com%2Fepisode%2F4gMAViR8gYRuySEEfi8OpA%3Fsi%3DYkN3nDFzQLCemP7L6EiMwQ&v=HLphKXABWdI&feature=youtu.be",
   },
   {
+    titleIndex: 1,
     nameKey: "guestName2",
     roleKey: "propertyInvestor",
-    image: assets.eposode2_guest_image
+    image: assets.eposode2_guest_image,
+    spotify: "https://open.spotify.com/episode/4ixyIhWv7Avtm9zLvNxaFs",
+    youtube: "https://www.youtube.com/watch?v=wM-sjGHMeh8",
   },
   {
-    nameKey: "comingSoon",
-    roleKey: null,
-    image: assets.episode_comming_soon
+    titleIndex: 2,
+    nameKey: "guestName3",
+    roleKey: "propertyInvestor",
+    image: assets.episode3_guest_image,
+    spotify:
+      "https://open.spotify.com/episode/0CGux8d76481Q5jdvpW5lT?si=95e1dbf432e94932&nd=1&dlsi=1c75abd4361644f9",
+    youtube: "https://www.youtube.com/watch?v=G721m301rvU",
   },
   {
+    titleIndex: 3,
     nameKey: "comingSoon",
     roleKey: null,
-    image: assets.episode_comming_soon
+    image: assets.episode_comming_soon,
   },
   {
+    titleIndex: 4,
     nameKey: "comingSoon",
     roleKey: null,
-    image: assets.episode_comming_soon
-  }
+    image: assets.episode_comming_soon,
+  },
 ].map((guest, index) => ({
   ...guest,
   number: String(index + 1).padStart(2, "0"),
+  spotify: guest.spotify ?? null,
+  youtube: guest.youtube ?? null,
 }));
 
 // ===================== Reusable social media links =====================
-function SocialLinks() {
+function SocialLinksPodcast() {
+  const { t } = useLanguage();
+  const content = t.podcastPage;
+  return (
+    <div className="mt-4 flex items-center gap-6 text-3xl font-bold leading-none">
+      <a
+        href="https://www.youtube.com/@HomesforSapiensPodcast"
+        target="_blank"
+        rel="noreferrer"
+        aria-label={content.youtubeLabel}
+      >
+        <img
+          src={assets.youtube_brand_primary}
+          alt=""
+          className="size-14 object-contain"
+        />
+      </a>
+      <a
+        href="https://www.youtube.com/@HomesforSapiensPodcast"
+        target="_blank"
+        rel="noreferrer"
+        aria-label={content.spotifyLabel}
+      >
+        <img
+          src={assets.spotify_brand_full}
+          alt=""
+          className="size-14 object-contain"
+        />
+      </a>
+    </div>
+  );
+}
+
+function SocialPlatformLinks() {
   const { t } = useLanguage();
   const content = t.podcastPage;
   return (
@@ -83,7 +129,7 @@ function SocialLinks() {
         rel="noreferrer"
         aria-label={content.linkedinLabel}
       >
-        <img src={assets.linkedin} alt="" className="size-14 object-contain"/>
+        <img src={assets.linkedin} alt="" className="size-14 object-contain" />
       </a>
       <a
         href="https://www.facebook.com/timur.khismatullin.7"
@@ -91,15 +137,23 @@ function SocialLinks() {
         rel="noreferrer"
         aria-label={content.facebookLabel}
       >
-       <img src={assets.facebook_link} alt="" className="size-14 object-contain"/>
+        <img
+          src={assets.facebook_link}
+          alt=""
+          className="size-14 object-contain"
+        />
       </a>
       <a
-        href="https://www.youtube.com/@HomesforSapiensPodcast"
+        href="https://www.instagram.com/timur_uk_property/"
         target="_blank"
         rel="noreferrer"
-        aria-label={content.youtubeLabel}
+        aria-label={content.instagramLabel}
       >
-       <img src={assets.youtube_brand_primary} alt="" className="size-14 object-contain"/>
+        <img
+          src={assets.instagram_brand_full}
+          alt=""
+          className="size-14 object-contain"
+        />
       </a>
     </div>
   );
@@ -139,18 +193,55 @@ export default function Podcast() {
             <h1
               className="mt-2 mb-5 font-[Georgia] text-5xl font-bold leading-none tracking-tight lg:text-[58px]"
               id="podcast-title"
-            >{content.titleFirst}<br />{content.titleSecond}</h1>
+            >
+              {content.titleFirst}
+              <br />
+              {content.titleSecond}
+            </h1>
             <p className="mb-6 max-w-lg text-lg sm:text-xl">{content.intro}</p>
             <div className="flex flex-wrap gap-3 lg:gap-5">
               <a
-                className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#39120f] bg-[#39120f] px-5 py-3 text-sm font-semibold text-[#fffaf4] transition-colors hover:bg-[#59251e] sm:px-6 sm:text-base"
-                href="#episodes"
+                className="group inline-flex min-h-12 min-w-40 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#39120f] bg-transparent px-5 py-3 text-sm font-semibold text-[#31110f] transition-colors hover:bg-[#59251e] sm:px-6 sm:text-base hover:text-white"
+                href="https://open.spotify.com/show/7xcg8S7hdvLTMh6q5oMhq6"
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                {content.latestEpisode}</a>
+                <img
+                  src={assets.spotify_brand_full}
+                  alt=""
+                  className="size-8 shrink-0 group-hover:hidden"
+                />
+                <img
+                  src={assets.spotify_brand_secondary}
+                  alt=""
+                  className="hidden size-8 shrink-0 group-hover:block"
+                />
+                Spotify
+              </a>
               <a
-                className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#39120f] bg-transparent px-5 py-3 text-sm font-semibold text-[#31110f] transition-colors hover:bg-[#59251e] sm:px-6 sm:text-base hover:text-white"
+                className="group inline-flex min-h-12 min-w-40 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#39120f] bg-transparent px-5 py-3 text-sm font-semibold text-[#31110f] transition-colors hover:bg-[#59251e] sm:px-6 sm:text-base hover:text-white"
+                href="https://www.youtube.com/@HomesforSapiensPodcast"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  src={assets.youtube_brand_primary}
+                  alt=""
+                  className="size-8 shrink-0 group-hover:hidden"
+                />
+                <img
+                  src={assets.youtube_brand_secondary}
+                  alt=""
+                  className="hidden size-8 shrink-0 group-hover:block"
+                />
+                YouTube
+              </a>
+              <a
+                className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#39120f] bg-[#59251e] px-5 py-3 text-sm font-semibold text-white transition-colors  hover:bg-[#faf6f1] sm:px-6 sm:text-base hover:text-[#59251e]"
                 href="#about-podcast"
-              >{content.aboutTitle}</a>
+              >
+                {content.aboutTitle}
+              </a>
             </div>
           </div>
           <img
@@ -160,7 +251,86 @@ export default function Podcast() {
           />
         </section>
 
+        {/* ===================== Podcast guests section ===================== */}
+        <section
+          className="scroll-mt-24 border-t border-[#ddcec4] pt-6 pb-8"
+          id="guests"
+          aria-labelledby="guests-title"
+        >
+          <div className="mb-6 flex items-center justify-between gap-3 [&>h2]:mb-0">
+            <h2 id="guests-title">{content.guestsTitle}</h2>
+          </div>
+          <div
+            className="grid w-full scroll-mt-24 grid-cols-[repeat(auto-fit,minmax(min(100%,200px),280px))] justify-center gap-x-6 gap-y-8 px-4 sm:gap-x-8 sm:px-6 lg:grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] lg:gap-5 lg:px-0"
+            id="guest-list"
+          >
+            {guests.map((guest) => (
+              <article
+                className="overflow-hidden rounded-2xl border border-[#e6d9cf] bg-linear-to-br from-[#fcf9f4] to-[#f5eee6] shadow-sm"
+                key={guest.number}
+              >
+                <div className="relative h-64 sm:h-46 bg-linear-to-br from-[#d4ccc4] to-[#e9e0d5]">
+                  <img
+                    src={guest.image}
+                    alt={content[guest.nameKey]}
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top"
+                  />
+
+                  {Number(guest.number) >= 4 && Number(guest.number) <= 5 && (
+                    <span className="absolute top-2 right-2 rounded-full bg-[#31110f] px-3 py-1 text-[10px] font-semibold tracking-wide text-white">
+                      {content.comingSoon}
+                    </span>
+                  )}
+                </div>
+                <div className="p-3 sm:px-4 [&>h3]:mb-1 [&>h3]:text-xl [&>h3]:font-semibold [&>h3]:tracking-tight">
+                  <h3>{content[guest.nameKey]}</h3>
+                  <p className="mb-1 min-h-8 text-[10px] tracking-widest uppercase">
+                    {guest.roleKey ? content[guest.roleKey] : ""}
+                  </p>
+                  <p className="mb-1 text-xs tracking-wider">
+                    {content.episodeLabel} {guest.number}
+                  </p>
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#ddcec4] pt-2.5">
+                    {[
+                      ["spotify", "Spotify", assets.spotify],
+                      ["youtube", "YouTube", assets.youtube_logo],
+                    ].map(([key, label, icon]) =>
+                      guest[key] ? (
+                        <a
+                          key={key}
+                          href={guest[key]}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`flex cursor-pointer items-center gap-1 text-[12px] font-semibold ${key === "spotify" ? "text-[#00a32b]" : "text-[#31110f]"}`}
+                        >
+                          <img src={icon} alt="" className="size-7 shrink-0" />
+                          {label}
+                        </a>
+                      ) : (
+                        <button
+                          key={key}
+                          type="button"
+                          className={`flex cursor-pointer items-center gap-1 text-[12px] font-semibold [&>span]:grid [&>span]:size-5 [&>span]:place-items-center [&>span]:rounded-full [&>span]:text-lg [&>span]:text-white ${key === "spotify" ? "text-[#00a32b]" : "text-[#31110f]ß"}`}
+                          onClick={() => setNotice(label)}
+                        >
+                          <img src={icon} alt="" className="size-7 shrink-0›" />
+                          {label}
+                        </button>
+                      ),
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="mt-3 text-sm empty:hidden" role="status">
+            {notice ? content.linksNotice.replace("{{platform}}", notice) : ""}
+          </p>
+        </section>
+
         {/* ===================== Latest episodes section ===================== */}
+        {/**  
         <section
           className="scroll-mt-24 border-t border-[#ddcec4] pt-6 pb-8"
           id="episodes"
@@ -233,6 +403,7 @@ export default function Podcast() {
             {notice ? content.linksNotice.replace("{{platform}}", notice) : ""}
           </p>
         </section>
+        */}
 
         {/* ===================== Host and podcast information section ===================== */}
         <section className="scroll-mt-24 border-t border-[#ddcec4] pt-6 pb-8 grid gap-9 lg:grid-cols-[1.50fr_1fr] lg:min-h-140">
@@ -247,10 +418,12 @@ export default function Podcast() {
               />
               <div>
                 <h3>{content.hostName}</h3>
-                <p className="mb-5 text-xs tracking-[3px] uppercase">{content.hostRole}</p>
+                <p className="mb-5 text-xs tracking-[3px] uppercase">
+                  {content.hostRole}
+                </p>
                 <p>{content.hostIntro}</p>
                 <p>{content.hostDescription}</p>
-                <SocialLinks />
+                <SocialLinksPodcast />
               </div>
             </div>
           </div>
@@ -260,58 +433,18 @@ export default function Podcast() {
             id="about-podcast"
           >
             <h3>{content.aboutTitle}</h3>
-            <p className="mb-5 text-xs tracking-[3px] uppercase">{content.aboutTagline}</p>
+            <p className="mb-5 text-xs tracking-[3px] uppercase">
+              {content.aboutTagline}
+            </p>
             <p className="text-lg">{content.aboutDescription}</p>
             <ul>
               {content.aboutPoints.map((item) => (
                 <li key={item}>
-                  <span>◦</span>             
+                  <span>◦</span>
                   {item}
                 </li>
               ))}
             </ul>
-          </div>
-        </section>
-
-        {/* ===================== Podcast guests section ===================== */}
-        <section
-          className="scroll-mt-24 border-t border-[#ddcec4] pt-6 pb-8"
-          id="guests"
-          aria-labelledby="guests-title"
-        >
-          <div className="mb-6 flex items-center justify-between gap-3 [&>h2]:mb-0">
-            <h2 id="guests-title">{content.guestsTitle}</h2>
-          </div>
-          <div
-            className="grid w-full scroll-mt-24 grid-cols-[repeat(auto-fit,minmax(min(100%,200px),280px))] justify-center gap-x-6 gap-y-8 px-4 sm:gap-x-8 sm:px-6 lg:grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] lg:gap-5 lg:px-0" 
-            id="guest-list"
-          >
-            {guests.map((guest) => (
-              <article
-                className="overflow-hidden rounded-2xl border border-[#e6d9cf] bg-linear-to-br from-[#fcf9f4] to-[#f5eee6] shadow-sm"
-                key={guest.number}
-              >
-                <div
-                  className="h-64 sm:h-46 bg-linear-to-br from-[#d4ccc4] to-[#e9e0d5]"
-                >
-                  <img
-                    src={guest.image}
-                    alt={content[guest.nameKey]}
-                    loading="lazy"
-                    className="h-full w-full object-cover object-top"
-                  />
-                </div>
-                <div className="p-3 sm:px-4 [&>h3]:mb-1 [&>h3]:text-xl [&>h3]:font-semibold [&>h3]:tracking-tight">
-                  <h3>{content[guest.nameKey]}</h3>
-                  <p className="mb-1 min-h-8 text-[10px] tracking-widest uppercase">
-                    {guest.roleKey ? content[guest.roleKey] : ""}
-                  </p>
-                  <p className="mb-1 text-xs tracking-wider">
-                    {content.episodeLabel} {guest.number}
-                  </p>
-                </div>
-              </article>
-            ))}
           </div>
         </section>
 
@@ -347,7 +480,9 @@ export default function Podcast() {
                 defaultValue=""
                 required
               >
-                <option value="" disabled>{content.rolePlaceholder}</option>
+                <option value="" disabled>
+                  {content.rolePlaceholder}
+                </option>
                 {content.roles.map((role) => (
                   <option key={role}>{role}</option>
                 ))}
@@ -370,7 +505,9 @@ export default function Podcast() {
               <button
                 className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#39120f] bg-[#39120f] px-5 py-3 text-sm font-semibold text-[#fffaf4] transition-colors hover:bg-[#59251e] sm:px-6 sm:text-base justify-self-start"
                 type="submit"
-              >{content.submit}</button>
+              >
+                {content.submit}
+              </button>
               <p className="col-span-full text-sm empty:hidden" role="status">
                 {formNotice ? content.emailNotice : ""}
               </p>
@@ -384,12 +521,9 @@ export default function Podcast() {
               <a href="mailto:podcast@homesforsapiens.com">
                 podcast@homesforsapiens.com
               </a>
-              <a href="tel:+442071234567">
-                +44 20 7123 4567
-              </a>
-                              
+              <a href="tel:+442071234567">+44 20 7123 4567</a>
             </address>
-            <SocialLinks />
+            <SocialPlatformLinks />
           </div>
         </section>
       </main>

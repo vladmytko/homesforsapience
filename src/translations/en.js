@@ -52,7 +52,8 @@ export const en = {
       "Scaling a Property Portfolio"
     ],
     "guestName1": "Alex Sikorsky",
-    "guestName2": "Maxim Marchenco",
+    "guestName2": "Maxim Marcenco",
+    "guestName3": "Mikhail Bessonov",
     "propertyInvestor": "Property investor",
     "aboutPoints": [
       "Real conversations with investors and experts",
