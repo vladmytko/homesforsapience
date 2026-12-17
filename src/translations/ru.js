@@ -9,6 +9,7 @@ export const ru = {
     "bannerAlt": "Микрофон в студии записи подкастов",
     "episodesTitle": "Последние выпуски",
     "comingSoon": "Скоро",
+    "newEpisode": "Новый эпизод",
     "episodeLabel": "ВЫП.",
     "hostTitle": "Ведущий",
     "hostAlt": "Тимур Хисматуллин, ведущий подкаста",

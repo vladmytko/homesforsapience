@@ -9,6 +9,7 @@ export const en = {
     "bannerAlt": "Microphone in a podcast recording studio",
     "episodesTitle": "Latest Episodes",
     "comingSoon": "Coming Soon",
+    "newEpisode": "New Episode",
     "episodeLabel": "EP.",
     "hostTitle": "The Host",
     "hostAlt": "Timur Khismatullin, podcast host",

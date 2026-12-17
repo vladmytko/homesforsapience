@@ -41,30 +41,34 @@ import { assets_manager as assets } from "../assets/assets_manager";
 const guests = [
   {
     titleIndex: 0,
-    nameKey: "guestName1",
+    nameKey: "guestName3",
     roleKey: "propertyInvestor",
-    image: assets.eposode1_guest_image,
-    spotify: "https://open.spotify.com/episode/4gMAViR8gYRuySEEfi8OpA",
-    youtube:
-      "https://www.youtube.com/watch?si=iVUHNCs4b16OD2iahttps%3A%2F%2Fopen.spotify.com%2Fepisode%2F4gMAViR8gYRuySEEfi8OpA%3Fsi%3DYkN3nDFzQLCemP7L6EiMwQ&v=HLphKXABWdI&feature=youtu.be",
+    image: assets.episode3_guest_image,
+    episodeNum: 3,
+    spotify:
+      "https://open.spotify.com/episode/0CGux8d76481Q5jdvpW5lT?si=95e1dbf432e94932&nd=1&dlsi=1c75abd4361644f9",
+    youtube: "https://www.youtube.com/watch?v=G721m301rvU",
   },
   {
     titleIndex: 1,
     nameKey: "guestName2",
     roleKey: "propertyInvestor",
     image: assets.eposode2_guest_image,
+    episodeNum: 2,
     spotify: "https://open.spotify.com/episode/4ixyIhWv7Avtm9zLvNxaFs",
     youtube: "https://www.youtube.com/watch?v=wM-sjGHMeh8",
   },
   {
     titleIndex: 2,
-    nameKey: "guestName3",
+    nameKey: "guestName1",
     roleKey: "propertyInvestor",
-    image: assets.episode3_guest_image,
-    spotify:
-      "https://open.spotify.com/episode/0CGux8d76481Q5jdvpW5lT?si=95e1dbf432e94932&nd=1&dlsi=1c75abd4361644f9",
-    youtube: "https://www.youtube.com/watch?v=G721m301rvU",
+    image: assets.eposode1_guest_image,
+    episodeNum: 1,
+    spotify: "https://open.spotify.com/episode/4gMAViR8gYRuySEEfi8OpA",
+    youtube:
+      "https://www.youtube.com/watch?si=iVUHNCs4b16OD2iahttps%3A%2F%2Fopen.spotify.com%2Fepisode%2F4gMAViR8gYRuySEEfi8OpA%3Fsi%3DYkN3nDFzQLCemP7L6EiMwQ&v=HLphKXABWdI&feature=youtu.be",
   },
+  
   {
     titleIndex: 3,
     nameKey: "comingSoon",
@@ -282,6 +286,11 @@ export default function Podcast() {
                       {content.comingSoon}
                     </span>
                   )}
+                  {Number(guest.episodeNum) == 3 && (
+                    <span className="absolute top-2 right-2 rounded-full bg-[#fed302] px-3 py-1 text-[10px] font-semibold tracking-wide text-black">
+                      {content.newEpisode}
+                    </span>
+                  )}
                 </div>
                 <div className="p-3 sm:px-4 [&>h3]:mb-1 [&>h3]:text-xl [&>h3]:font-semibold [&>h3]:tracking-tight">
                   <h3>{content[guest.nameKey]}</h3>
@@ -289,7 +298,7 @@ export default function Podcast() {
                     {guest.roleKey ? content[guest.roleKey] : ""}
                   </p>
                   <p className="mb-1 text-xs tracking-wider">
-                    {content.episodeLabel} {guest.number}
+                    {content.episodeLabel} {guest.episodeNum}
                   </p>
                   <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#ddcec4] pt-2.5">
                     {[
